@@ -23,6 +23,7 @@ const upload = multer({ storage });
 
 
 //User routes
+route.get('/test', userController.test);
 route.get('/', userController.users);
 route.post('/register', userController.register);
 route.put('/updatedata', userController.updatedata);

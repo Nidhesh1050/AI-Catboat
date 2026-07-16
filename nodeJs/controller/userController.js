@@ -35,6 +35,18 @@ const sendError = (res, status, message) => {
 
 //const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
 
+
+
+exports.test = async (req, res) => {
+    try {
+        return sendSuccess(res, 200, 'Test successfully.');
+    } catch (err) {
+        console.error(err);
+        return sendError(res, 500, 'Internal Server Error!');
+    }
+};
+
+
 exports.users = async (req, res) => {
     try {
         const userId = req.query._id;
