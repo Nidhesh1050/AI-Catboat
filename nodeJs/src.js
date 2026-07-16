@@ -8,7 +8,7 @@ const cookieParser = require('cookie-parser');
 
 
 const port = process.env.PORT || 3000;
-const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
+const frontendUrl = process.env.FRONTEND_URL || 'https://ai-catboat-4wjny002y-nidhesh1050s-projects.vercel.app';
 
 app.use(cookieParser());
 app.use(cors({
