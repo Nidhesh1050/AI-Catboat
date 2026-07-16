@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
   
-    await mongoose.connect('mongodb://127.0.0.1:27017/test16')
+    await mongoose.connect('mongodb+srv://nidheshnigam1050_db_user:iGjgtnaMkvN4qnBt@cluster0.phphyjm.mongodb.net/aichatboat?retryWrites=true&w=majority')
     .then(()=>{
         console.log("Database connected sucessfully!");
     })
