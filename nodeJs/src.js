@@ -10,7 +10,8 @@ const cookieParser = require('cookie-parser');
 const port = process.env.PORT || 3000;
 const frontendUrl = process.env.FRONTEND_URL || 'https://ai-catboat-4wjny002y-nidhesh1050s-projects.vercel.app';
 
-
+console.log("Server Started");
+console.log("MONGO_URI =", process.env.MONGO_URI);
 
 app.use(cookieParser());
 app.use(cors({
