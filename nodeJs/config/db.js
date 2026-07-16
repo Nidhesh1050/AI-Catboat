@@ -1,13 +1,13 @@
 const mongoose = require("mongoose");
 
 exports.connectDB = async () => {
-    console.log("Inside connectDB");
-
     try {
-        await mongoose.connect(process.env.MONGO_URI);
+        await mongoose.connect(
+            "mongodb+srv://nidheshnigam1050_db_user:iGjgtnaMkvN4qnBt@cluster0.phphyjm.mongodb.net/test16?retryWrites=true&w=majority"
+        );
 
-        console.log("Mongo Connected");
+        console.log("✅ Mongo Connected");
     } catch (err) {
-        console.log("Mongo Error:", err);
+        console.error("❌ Mongo Error:", err);
     }
 };
