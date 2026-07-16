@@ -1,13 +1,18 @@
 const mongoose = require("mongoose");
 
 exports.connectDB = async () => {
-    try {
-        await mongoose.connect(
-            "mongodb+srv://nidheshnigam1050_db_user:iGjgtnaMkvN4qnBt@cluster0.phphyjm.mongodb.net/test16?retryWrites=true&w=majority"
-        );
+    const uri = process.env.MONGO_URI;
 
+    if (!uri) {
+        throw new Error("MONGO_URI is not set. Add it in Render Environment Variables.");
+    }
+
+    try {
+        await mongoose.connect(uri);
         console.log("Mongo Connected");
+        console.log("Ready state:", mongoose.connection.readyState); // 1 = connected
     } catch (err) {
-        console.error("Mongo Error:", 'error aa rha hai yaha pe');
+        console.error("Mongo connection failed:", err.message);
+        throw err;
     }
 };

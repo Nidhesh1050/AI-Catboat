@@ -6,10 +6,8 @@ const app = express();
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 
-
 const port = process.env.PORT || 3000;
 const frontendUrl = process.env.FRONTEND_URL || 'https://ai-catboat-4wjny002y-nidhesh1050s-projects.vercel.app';
-
 
 app.use(cookieParser());
 app.use(cors({
@@ -19,8 +17,16 @@ app.use(cors({
 app.use(express.json());
 app.use('/', require('./route'));
 
-connectDB();
+const start = async () => {
+    try {
+        await connectDB();
+        app.listen(port, () => {
+            console.log(`Server is running on port ${port}`);
+        });
+    } catch (err) {
+        console.error("Failed to start server:", err.message);
+        process.exit(1);
+    }
+};
 
-app.listen(port,()=>{
-    console.log(`Server is running on port ${port}`);
-})
+start();
