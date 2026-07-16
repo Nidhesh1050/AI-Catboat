@@ -13,6 +13,13 @@ const frontendUrl = process.env.FRONTEND_URL || 'https://ai-catboat-4wjny002y-ni
 console.log("Server Started");
 console.log("MONGO_URI =", process.env.MONGO_URI);
 
+
+const mongoose = require("mongoose");
+
+setInterval(() => {
+    console.log("Mongo Ready State:", mongoose.connection.readyState);
+}, 5000);
+
 app.use(cookieParser());
 app.use(cors({
     origin: frontendUrl,
