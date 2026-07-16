@@ -23,7 +23,8 @@ const Chat = () => {
     // 🔥 agar nahi hai to create karo
     if (!convId) {
       try {
-        const res = await fetch("http://localhost:3000/conversation", {
+        //const res = await fetch("http://localhost:3000/conversation", {
+         const res = await fetch("https://ai-catboat.onrender.com/conversation", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
