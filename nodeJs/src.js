@@ -16,7 +16,9 @@ console.log("MONGO_URI =", process.env.MONGO_URI);
 
 const mongoose = require("mongoose");
 
-setInterval(() => {
+connectDB();
+
+setTimeout(() => {
     console.log("Mongo Ready State:", mongoose.connection.readyState);
 }, 5000);
 
