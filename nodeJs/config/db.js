@@ -1,9 +1,13 @@
 const mongoose = require("mongoose");
 
-app.get("/db-test", (req, res) => {
-    res.json({
-        readyState: mongoose.connection.readyState,
-        host: mongoose.connection.host,
-        database: mongoose.connection.name
-    });
-});
+exports.connectDB = async () => {
+    console.log("Inside connectDB");
+
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+
+        console.log("Mongo Connected");
+    } catch (err) {
+        console.log("Mongo Error:", err);
+    }
+};
