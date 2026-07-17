@@ -1,4 +1,8 @@
 const mongoose = require("mongoose");
+const dns = require("dns").promises;
+
+
+
 
 exports.connectDB = async () => {
     const uri = process.env.MONGO_URI;
@@ -6,9 +10,10 @@ exports.connectDB = async () => {
     if (!uri) {
         throw new Error("MONGO_URI is not set. Add it in Render Environment Variables.");
     }
-
     try {
+         
         await mongoose.connect(uri);
+
         console.log("Mongo Connected");
         console.log("Ready state:", mongoose.connection.readyState); // 1 = connected
     } catch (err) {
